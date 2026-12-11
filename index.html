@@ -220,7 +220,8 @@ input:focus{
 }
 
 .share:active,
-.copy:active{
+.copy:active,
+.download:active{
   transform:scale(.98);
 }
 
@@ -233,6 +234,22 @@ input:focus{
   background:transparent;
   color:#ff8a00;
   font-weight:bold;
+  cursor:pointer;
+}
+
+/* DOWNLOAD */
+
+.download{
+  width:100%;
+  margin-top:10px;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  background:linear-gradient(135deg,#ff9800,#ff4b00);
+  box-shadow:0 5px 18px rgba(255,90,0,.25);
   cursor:pointer;
 }
 
@@ -284,22 +301,17 @@ input:focus{
 
 <div class="container">
 
-  <!-- MG STAR HEADER -->
+  <!-- HEADER -->
 
   <div class="header">
 
     <div class="logo">
-      <img
-        src="logo.png"
-        alt="MG STAR"
-      >
+      <img src="logo.png" alt="MG STAR">
     </div>
 
     <h1>🔥 MG STAR</h1>
 
-    <p>
-      FF SENSITIVITY FINDER
-    </p>
+    <p>FF SENSITIVITY FINDER</p>
 
   </div>
 
@@ -313,65 +325,26 @@ input:focus{
       <!-- BRAND -->
 
       <div>
-
         <label>📱 Select Brand</label>
 
         <select id="brand" onchange="loadModels()">
 
-          <option value="">
-            Select Brand
-          </option>
+          <option value="">Select Brand</option>
 
-          <option value="Samsung">
-            Samsung
-          </option>
-
-          <option value="Redmi">
-            Redmi / Xiaomi
-          </option>
-
-          <option value="Realme">
-            Realme
-          </option>
-
-          <option value="Vivo">
-            Vivo
-          </option>
-
-          <option value="OPPO">
-            OPPO
-          </option>
-
-          <option value="OnePlus">
-            OnePlus
-          </option>
-
-          <option value="Motorola">
-            Motorola
-          </option>
-
-          <option value="iQOO">
-            iQOO
-          </option>
-
-          <option value="POCO">
-            POCO
-          </option>
-
-          <option value="Infinix">
-            Infinix
-          </option>
-
-          <option value="Tecno">
-            Tecno
-          </option>
-
-          <option value="iPhone">
-            iPhone
-          </option>
+          <option value="Samsung">Samsung</option>
+          <option value="Redmi">Redmi / Xiaomi</option>
+          <option value="Realme">Realme</option>
+          <option value="Vivo">Vivo</option>
+          <option value="OPPO">OPPO</option>
+          <option value="OnePlus">OnePlus</option>
+          <option value="Motorola">Motorola</option>
+          <option value="iQOO">iQOO</option>
+          <option value="POCO">POCO</option>
+          <option value="Infinix">Infinix</option>
+          <option value="Tecno">Tecno</option>
+          <option value="iPhone">iPhone</option>
 
         </select>
-
       </div>
 
 
@@ -388,10 +361,7 @@ input:focus{
           oninput="searchModels()"
         >
 
-        <select
-          id="model"
-          style="margin-top:8px;"
-        >
+        <select id="model" style="margin-top:8px;">
 
           <option value="">
             First select brand
@@ -410,28 +380,17 @@ input:focus{
 
         <select id="ram">
 
-          <option value="4">
-            4 GB
-          </option>
-
-          <option value="6" selected>
-            6 GB
-          </option>
-
-          <option value="8">
-            8 GB
-          </option>
-
-          <option value="12">
-            12 GB+
-          </option>
+          <option value="4">4 GB</option>
+          <option value="6" selected>6 GB</option>
+          <option value="8">8 GB</option>
+          <option value="12">12 GB+</option>
 
         </select>
 
       </div>
 
 
-      <!-- REFRESH RATE -->
+      <!-- REFRESH -->
 
       <div>
 
@@ -439,21 +398,10 @@ input:focus{
 
         <select id="refresh">
 
-          <option value="60">
-            60 Hz
-          </option>
-
-          <option value="90" selected>
-            90 Hz
-          </option>
-
-          <option value="120">
-            120 Hz
-          </option>
-
-          <option value="144">
-            144 Hz+
-          </option>
+          <option value="60">60 Hz</option>
+          <option value="90" selected>90 Hz</option>
+          <option value="120">120 Hz</option>
+          <option value="144">144 Hz+</option>
 
         </select>
 
@@ -468,21 +416,10 @@ input:focus{
 
         <select id="style">
 
-          <option value="rush">
-            Rush / One Tap
-          </option>
-
-          <option value="balanced" selected>
-            Balanced
-          </option>
-
-          <option value="headshot">
-            Headshot
-          </option>
-
-          <option value="sniper">
-            Sniper
-          </option>
+          <option value="rush">Rush / One Tap</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="headshot">Headshot</option>
+          <option value="sniper">Sniper</option>
 
         </select>
 
@@ -491,7 +428,7 @@ input:focus{
     </div>
 
 
-    <!-- GENERATE BUTTON -->
+    <!-- GENERATE -->
 
     <button
       class="generate"
@@ -503,10 +440,7 @@ input:focus{
 
     <!-- RESULT -->
 
-    <div
-      class="result"
-      id="result"
-    >
+    <div class="result" id="result">
 
       <div class="result-title">
         🎯 YOUR RECOMMENDED SENSITIVITY
@@ -516,19 +450,15 @@ input:focus{
       <div class="device-info">
 
         📱 <b id="showDevice"></b>
-
         &nbsp; | &nbsp;
-
         💾 <b id="showRam"></b>
-
         &nbsp; | &nbsp;
-
         ⚡ <b id="showHz"></b>
 
       </div>
 
 
-      <!-- SENSITIVITY BOXES -->
+      <!-- SENSITIVITY -->
 
       <div class="sens-grid">
 
@@ -571,20 +501,13 @@ input:focus{
         📤 Share Your Sensitivity
       </div>
 
-
       <div class="share-buttons">
 
-        <button
-          class="share"
-          onclick="shareResult()"
-        >
+        <button class="share" onclick="shareResult()">
           📤 Share
         </button>
 
-        <button
-          class="share"
-          onclick="whatsappShare()"
-        >
+        <button class="share" onclick="whatsappShare()">
           💬 WhatsApp
         </button>
 
@@ -598,6 +521,16 @@ input:focus{
         onclick="copySensitivity()"
       >
         📋 COPY SENSITIVITY
+      </button>
+
+
+      <!-- DOWNLOAD -->
+
+      <button
+        class="download"
+        onclick="downloadSensitivity()"
+      >
+        📥 DOWNLOAD RESULT
       </button>
 
 
@@ -615,9 +548,7 @@ input:focus{
 
 
   <div class="footer">
-
     Made with 🔥 by <b>MG STAR</b>
-
   </div>
 
 </div>
@@ -850,14 +781,10 @@ function generateSensitivity(){
     document.getElementById("model").value;
 
   const ram =
-    Number(
-      document.getElementById("ram").value
-    );
+    Number(document.getElementById("ram").value);
 
   const refresh =
-    Number(
-      document.getElementById("refresh").value
-    );
+    Number(document.getElementById("refresh").value);
 
   const style =
     document.getElementById("style").value;
@@ -865,9 +792,7 @@ function generateSensitivity(){
 
   if(!brand || !model){
 
-    alert(
-      "Please select your phone first! 📱"
-    );
+    alert("Please select your phone first! 📱");
 
     return;
   }
@@ -891,7 +816,7 @@ function generateSensitivity(){
   }
 
 
-  /* REFRESH RATE */
+  /* REFRESH */
 
   if(refresh>=144){
     base+=7;
@@ -943,28 +868,19 @@ function generateSensitivity(){
   /* VALUES */
 
   let general=base;
-
   let redDot=base-5;
-
   let twoX=base-15;
-
   let fourX=base-28;
-
   let sniper=base-45;
-
-  let freeLook=
-    Math.min(200,base+20);
+  let freeLook=Math.min(200,base+20);
 
 
   /* RUSH */
 
   if(style==="rush"){
 
-    general=
-      Math.min(200,base+3);
-
-    redDot=
-      Math.min(200,base);
+    general=Math.min(200,base+3);
+    redDot=Math.min(200,base);
 
   }
 
@@ -974,11 +890,8 @@ function generateSensitivity(){
   if(style==="sniper"){
 
     redDot=base-8;
-
     twoX=base-12;
-
     fourX=base-20;
-
     sniper=base-30;
 
   }
@@ -986,43 +899,22 @@ function generateSensitivity(){
 
   /* SHOW RESULT */
 
-  document.getElementById("general")
-    .textContent=general;
+  document.getElementById("general").textContent=general;
+  document.getElementById("redDot").textContent=redDot;
+  document.getElementById("twoX").textContent=twoX;
+  document.getElementById("fourX").textContent=fourX;
+  document.getElementById("sniper").textContent=sniper;
+  document.getElementById("freeLook").textContent=freeLook;
 
-  document.getElementById("redDot")
-    .textContent=redDot;
+  document.getElementById("showDevice").textContent=model;
+  document.getElementById("showRam").textContent=ram+" GB";
+  document.getElementById("showHz").textContent=refresh+" Hz";
 
-  document.getElementById("twoX")
-    .textContent=twoX;
+  document.getElementById("result").style.display="block";
 
-  document.getElementById("fourX")
-    .textContent=fourX;
-
-  document.getElementById("sniper")
-    .textContent=sniper;
-
-  document.getElementById("freeLook")
-    .textContent=freeLook;
-
-
-  document.getElementById("showDevice")
-    .textContent=model;
-
-  document.getElementById("showRam")
-    .textContent=ram+" GB";
-
-  document.getElementById("showHz")
-    .textContent=refresh+" Hz";
-
-
-  document.getElementById("result")
-    .style.display="block";
-
-
-  document.getElementById("result")
-    .scrollIntoView({
-      behavior:"smooth"
-    });
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth"
+  });
 
 }
 
@@ -1057,16 +949,12 @@ function copySensitivity(){
     .writeText(getShareText())
     .then(function(){
 
-      alert(
-        "Sensitivity copied! ✅"
-      );
+      alert("Sensitivity copied! ✅");
 
     })
     .catch(function(){
 
-      alert(
-        "Copy failed. Please copy manually."
-      );
+      alert("Copy failed. Please copy manually.");
 
     });
 
@@ -1082,11 +970,8 @@ function shareResult(){
   if(navigator.share){
 
     navigator.share({
-
       title:"MG STAR FF Sensitivity",
-
       text:text
-
     });
 
   }
@@ -1113,6 +998,311 @@ function whatsappShare(){
     "https://wa.me/?text="+text,
     "_blank"
   );
+
+}
+
+
+/* DOWNLOAD RESULT IMAGE */
+
+function downloadSensitivity(){
+
+  const canvas=document.createElement("canvas");
+
+  canvas.width=1080;
+  canvas.height=1350;
+
+  const ctx=canvas.getContext("2d");
+
+  /* BACKGROUND */
+
+  const gradient=
+    ctx.createLinearGradient(
+      0,0,
+      1080,1350
+    );
+
+  gradient.addColorStop(0,"#30213d");
+  gradient.addColorStop(.55,"#10121c");
+  gradient.addColorStop(1,"#080910");
+
+  ctx.fillStyle=gradient;
+
+  ctx.fillRect(
+    0,0,
+    canvas.width,
+    canvas.height
+  );
+
+
+  /* HEADER */
+
+  ctx.textAlign="center";
+
+  ctx.fillStyle="#ff9800";
+
+  ctx.font="bold 70px Arial";
+
+  ctx.fillText(
+    "🔥 MG STAR",
+    540,
+    120
+  );
+
+  ctx.fillStyle="#aaaaaa";
+
+  ctx.font="32px Arial";
+
+  ctx.fillText(
+    "FF SENSITIVITY FINDER",
+    540,
+    170
+  );
+
+
+  /* DEVICE */
+
+  ctx.fillStyle="#ffffff";
+
+  ctx.font="bold 42px Arial";
+
+  ctx.fillText(
+    document.getElementById("showDevice").textContent,
+    540,
+    250
+  );
+
+  ctx.fillStyle="#aaaaaa";
+
+  ctx.font="28px Arial";
+
+  ctx.fillText(
+    document.getElementById("showRam").textContent+
+    "  •  "+
+    document.getElementById("showHz").textContent,
+    540,
+    295
+  );
+
+
+  /* RESULT CARD */
+
+  ctx.fillStyle="#12141f";
+
+  roundRect(
+    ctx,
+    90,
+    350,
+    900,
+    750,
+    35
+  );
+
+  ctx.fill();
+
+
+  /* TITLE */
+
+  ctx.fillStyle="#ff9800";
+
+  ctx.font="bold 40px Arial";
+
+  ctx.fillText(
+    "🎯 YOUR SENSITIVITY",
+    540,
+    425
+  );
+
+
+  const values=[
+    ["General",
+     document.getElementById("general").textContent],
+
+    ["Red Dot",
+     document.getElementById("redDot").textContent],
+
+    ["2X Scope",
+     document.getElementById("twoX").textContent],
+
+    ["4X Scope",
+     document.getElementById("fourX").textContent],
+
+    ["Sniper",
+     document.getElementById("sniper").textContent],
+
+    ["Free Look",
+     document.getElementById("freeLook").textContent]
+  ];
+
+
+  let startY=500;
+
+  values.forEach(function(item,index){
+
+    const col=index%2;
+    const row=Math.floor(index/2);
+
+    const x=125+(col*440);
+    const y=startY+(row*180);
+
+    ctx.fillStyle="#0d111b";
+
+    roundRect(
+      ctx,
+      x,
+      y,
+      390,
+      135,
+      22
+    );
+
+    ctx.fill();
+
+    ctx.strokeStyle="#303548";
+    ctx.lineWidth=3;
+
+    roundRect(
+      ctx,
+      x,
+      y,
+      390,
+      135,
+      22
+    );
+
+    ctx.stroke();
+
+
+    ctx.fillStyle="#999999";
+
+    ctx.font="26px Arial";
+
+    ctx.fillText(
+      item[0],
+      x+195,
+      y+45
+    );
+
+
+    ctx.fillStyle="#ff9d26";
+
+    ctx.font="bold 46px Arial";
+
+    ctx.fillText(
+      item[1],
+      x+195,
+      y+100
+    );
+
+  });
+
+
+  /* FOOTER */
+
+  ctx.fillStyle="#ff9800";
+
+  ctx.font="bold 30px Arial";
+
+  ctx.fillText(
+    "🔥 Find your sensitivity with MG STAR!",
+    540,
+    1190
+  );
+
+  ctx.fillStyle="#777777";
+
+  ctx.font="22px Arial";
+
+  ctx.fillText(
+    "Recommended starting settings",
+    540,
+    1240
+  );
+
+
+  /* DOWNLOAD */
+
+  const link=document.createElement("a");
+
+  link.download=
+    "MG-STAR-Sensitivity-"+
+
+    document.getElementById("showDevice")
+      .textContent
+      .replace(/\s+/g,"-")+
+
+    ".png";
+
+  link.href=canvas.toDataURL("image/png");
+
+  link.click();
+
+}
+
+
+/* ROUNDED RECTANGLE */
+
+function roundRect(
+  ctx,
+  x,
+  y,
+  width,
+  height,
+  radius
+){
+
+  ctx.beginPath();
+
+  ctx.moveTo(x+radius,y);
+
+  ctx.lineTo(
+    x+width-radius,
+    y
+  );
+
+  ctx.quadraticCurveTo(
+    x+width,
+    y,
+    x+width,
+    y+radius
+  );
+
+  ctx.lineTo(
+    x+width,
+    y+height-radius
+  );
+
+  ctx.quadraticCurveTo(
+    x+width,
+    y+height,
+    x+width-radius,
+    y+height
+  );
+
+  ctx.lineTo(
+    x+radius,
+    y+height
+  );
+
+  ctx.quadraticCurveTo(
+    x,
+    y+height,
+    x,
+    y+height-radius
+  );
+
+  ctx.lineTo(
+    x,
+    y+radius
+  );
+
+  ctx.quadraticCurveTo(
+    x,
+    y,
+    x+radius,
+    y
+  );
+
+  ctx.closePath();
 
 }
 
