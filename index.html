@@ -1,274 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>FF Sensitivity Finder</title>
+  <title>FF Sensitivity Finder</title>
 
-<style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
-body{
-    font-family:Arial,sans-serif;
-    background:#07090f;
-    color:white;
-    min-height:100vh;
-}
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #202532 0%, #080a0f 45%, #050609 100%);
+      color: white;
+      padding: 25px 15px;
+    }
 
-.container{
-    width:92%;
-    max-width:500px;
-    margin:auto;
-    padding:30px 0;
-}
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: auto;
+    }
 
-.logo{
-    text-align:center;
-    font-size:32px;
-    font-weight:900;
-    margin-top:20px;
-}
+    .header {
+      text-align: center;
+      margin: 20px 0 25px;
+    }
 
-.logo span{
-    color:#ff7a00;
-}
+    .logo {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
 
-.subtitle{
-    text-align:center;
-    color:#9da3b0;
-    margin-top:8px;
-    margin-bottom:30px;
-}
+    .header h1 {
+      font-size: 30px;
+      color: #ff8a00;
+      text-shadow: 0 0 15px rgba(255,138,0,.4);
+    }
 
-.card{
-    background:#121620;
-    border:1px solid #242a38;
-    border-radius:20px;
-    padding:22px;
-    margin-bottom:18px;
-}
+    .header p {
+      color: #aeb4c2;
+      margin-top: 7px;
+      font-size: 14px;
+    }
 
-.card h2{
-    font-size:20px;
-    margin-bottom:18px;
-}
+    .card {
+      background: rgba(20,24,34,.95);
+      border: 1px solid #303746;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.35);
+    }
 
-label{
-    display:block;
-    color:#c9ced8;
-    font-size:14px;
-    margin:15px 0 8px;
-}
+    .card-title {
+      font-size: 19px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
 
-select{
-    width:100%;
-    padding:15px;
-    border-radius:12px;
-    border:1px solid #303746;
-    background:#1b202c;
-    color:white;
-    font-size:15px;
-    outline:none;
-}
+    label {
+      display: block;
+      color: #c8ccd5;
+      font-size: 14px;
+      margin: 15px 0 7px;
+    }
 
-button{
-    width:100%;
-    padding:16px;
-    margin-top:22px;
-    border:0;
-    border-radius:12px;
-    background:#ff7a00;
-    color:white;
-    font-size:16px;
-    font-weight:bold;
-}
+    select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #363d4c;
+      background: #191e29;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
 
-.result{
-    display:none;
-}
+    select:focus {
+      border-color: #ff8500;
+    }
 
-.setting{
-    display:flex;
-    justify-content:space-between;
-    padding:14px 0;
-    border-bottom:1px solid #282e3a;
-}
+    .btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(90deg, #ff6500, #ff9d00);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 7px 20px rgba(255,110,0,.25);
+    }
 
-.setting:last-child{
-    border-bottom:0;
-}
+    .btn:active {
+      transform: scale(.98);
+    }
 
-.value{
-    color:#ff9b3d;
-    font-weight:bold;
-}
+    #result {
+      display: none;
+      margin-top: 20px;
+    }
 
-.copy{
-    background:#202735;
-    margin-top:18px;
-}
+    .result-title {
+      text-align: center;
+      color: #ff9a00;
+      font-size: 21px;
+      margin-bottom: 15px;
+    }
 
-.note{
-    text-align:center;
-    color:#777f8d;
-    font-size:12px;
-    margin-top:20px;
-}
-</style>
+    .settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .setting {
+      background: #191e29;
+      border: 1px solid #303746;
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .setting span {
+      display: block;
+      color: #aeb4c2;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .setting strong {
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .copy-btn {
+      background: #202735;
+      border: 1px solid #3b4352;
+      box-shadow: none;
+    }
+
+    .note {
+      text-align: center;
+      color: #8d94a3;
+      font-size: 11px;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      color: #777e8d;
+      font-size: 12px;
+      margin: 25px 0 10px;
+    }
+
+    .footer b {
+      color: #ff8a00;
+    }
+
+    @media (max-width: 380px) {
+      .settings {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <div class="container">
 
-    <div class="logo">
-        🔥 FF <span>SENSITIVITY</span>
+  <div class="header">
+    <div class="logo">🔥</div>
+    <h1>FF SENSITIVITY</h1>
+    <p>Find your recommended Free Fire sensitivity</p>
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">🎮 Find Your Sensitivity</div>
+
+    <label>📱 Device Category</label>
+
+    <select id="device">
+      <option value="">Select Device</option>
+      <option value="low">Low-End Device</option>
+      <option value="mid">Mid-Range Device</option>
+      <option value="high">High-End Device</option>
+      <option value="iphone">iPhone</option>
+    </select>
+
+
+    <label>🎯 Play Style</label>
+
+    <select id="style">
+      <option value="">Select Play Style</option>
+      <option value="rush">Rush / One Tap</option>
+      <option value="balanced">Balanced</option>
+      <option value="sniper">Sniper</option>
+    </select>
+
+
+    <button class="btn" onclick="findSensitivity()">
+      GET SENSITIVITY 🔥
+    </button>
+
+  </div>
+
+
+  <div class="card" id="result">
+
+    <div class="result-title">
+      ⚡ Your Recommended Sensitivity
     </div>
 
-    <p class="subtitle">
-        Find your recommended Free Fire sensitivity
-    </p>
+    <div class="settings">
 
-    <div class="card">
+      <div class="setting">
+        <span>General</span>
+        <strong id="general">0</strong>
+      </div>
 
-        <h2>🎮 Find Your Sensitivity</h2>
+      <div class="setting">
+        <span>Red Dot</span>
+        <strong id="redDot">0</strong>
+      </div>
 
-        <label>📱 Device Category</label>
+      <div class="setting">
+        <span>2X Scope</span>
+        <strong id="scope2x">0</strong>
+      </div>
 
-        <select id="device">
-            <option value="">Select Device</option>
-            <option value="low">Low End Device</option>
-            <option value="mid">Mid Range Device</option>
-            <option value="high">High End Device</option>
-        </select>
+      <div class="setting">
+        <span>4X Scope</span>
+        <strong id="scope4x">0</strong>
+      </div>
 
-        <label>🎯 Play Style</label>
+      <div class="setting">
+        <span>Sniper Scope</span>
+        <strong id="sniper">0</strong>
+      </div>
 
-        <select id="style">
-            <option value="">Select Play Style</option>
-            <option value="headshot">Headshot</option>
-            <option value="onetap">One Tap</option>
-            <option value="balanced">Balanced</option>
-        </select>
-
-        <button onclick="generateSensitivity()">
-            GET SENSITIVITY 🔥
-        </button>
-
-    </div>
-
-    <div id="result" class="card result">
-
-        <h2>🔥 Recommended Settings</h2>
-
-        <div class="setting">
-            <span>General</span>
-            <span class="value" id="general"></span>
-        </div>
-
-        <div class="setting">
-            <span>Red Dot</span>
-            <span class="value" id="redDot"></span>
-        </div>
-
-        <div class="setting">
-            <span>2X Scope</span>
-            <span class="value" id="scope2x"></span>
-        </div>
-
-        <div class="setting">
-            <span>4X Scope</span>
-            <span class="value" id="scope4x"></span>
-        </div>
-
-        <div class="setting">
-            <span>Sniper Scope</span>
-            <span class="value" id="sniper"></span>
-        </div>
-
-        <div class="setting">
-            <span>Free Look</span>
-            <span class="value" id="freeLook"></span>
-        </div>
-
-        <button class="copy" onclick="copySettings()">
-            📋 COPY SETTINGS
-        </button>
+      <div class="setting">
+        <span>Free Look</span>
+        <strong id="freeLook">0</strong>
+      </div>
 
     </div>
+
+    <button class="btn copy-btn" onclick="copySensitivity()">
+      📋 COPY SENSITIVITY
+    </button>
 
     <p class="note">
-        Recommended settings may vary depending on your device and play style.
+      These are recommended starting settings. Your ideal sensitivity
+      can vary depending on device, FPS, touch response and personal aim.
     </p>
+
+  </div>
+
+
+  <div class="footer">
+    Made for <b>Free Fire Players</b> ❤️
+  </div>
 
 </div>
 
+
 <script>
 
-function generateSensitivity(){
+function findSensitivity() {
 
-    const device = document.getElementById("device").value;
-    const style = document.getElementById("style").value;
+  const device = document.getElementById("device").value;
+  const style = document.getElementById("style").value;
 
-    if(!device || !style){
-        alert("Please select your device and play style.");
-        return;
+  if (!device || !style) {
+    alert("Please select your device and play style.");
+    return;
+  }
+
+  let sensitivity;
+
+
+  /* LOW-END DEVICE */
+
+  if (device === "low") {
+
+    if (style === "rush") {
+      sensitivity = {
+        general: 190,
+        redDot: 185,
+        scope2x: 175,
+        scope4x: 165,
+        sniper: 90,
+        freeLook: 180
+      };
     }
 
-    let settings;
-
-    if(device === "low"){
-        settings = [180,170,160,150,85,170];
+    else if (style === "balanced") {
+      sensitivity = {
+        general: 180,
+        redDot: 175,
+        scope2x: 165,
+        scope4x: 155,
+        sniper: 85,
+        freeLook: 170
+      };
     }
 
-    if(device === "mid"){
-        settings = [185,175,165,155,90,175];
+    else {
+      sensitivity = {
+        general: 165,
+        redDot: 155,
+        scope2x: 145,
+        scope4x: 135,
+        sniper: 75,
+        freeLook: 160
+      };
+    }
+  }
+
+
+  /* MID-RANGE DEVICE */
+
+  else if (device === "mid") {
+
+    if (style === "rush") {
+      sensitivity = {
+        general: 195,
+        redDot: 190,
+        scope2x: 180,
+        scope4x: 170,
+        sniper: 95,
+        freeLook: 185
+      };
     }
 
-    if(device === "high"){
-        settings = [190,180,170,160,95,180];
+    else if (style === "balanced") {
+      sensitivity = {
+        general: 185,
+        redDot: 180,
+        scope2x: 170,
+        scope4x: 160,
+        sniper: 90,
+        freeLook: 175
+      };
     }
 
-    if(style === "onetap"){
-        settings[0] += 5;
-        settings[1] += 5;
+    else {
+      sensitivity = {
+        general: 170,
+        redDot: 160,
+        scope2x: 150,
+        scope4x: 140,
+        sniper: 80,
+        freeLook: 165
+      };
+    }
+  }
+
+
+  /* HIGH-END DEVICE */
+
+  else if (device === "high") {
+
+    if (style === "rush") {
+      sensitivity = {
+        general: 200,
+        redDot: 195,
+        scope2x: 185,
+        scope4x: 175,
+        sniper: 100,
+        freeLook: 190
+      };
     }
 
-    if(style === "headshot"){
-        settings[0] += 3;
-        settings[1] += 3;
+    else if (style === "balanced") {
+      sensitivity = {
+        general: 190,
+        redDot: 185,
+        scope2x: 175,
+        scope4x: 165,
+        sniper: 95,
+        freeLook: 180
+      };
     }
 
-    document.getElementById("general").innerText = settings[0];
-    document.getElementById("redDot").innerText = settings[1];
-    document.getElementById("scope2x").innerText = settings[2];
-    document.getElementById("scope4x").innerText = settings[3];
-    document.getElementById("sniper").innerText = settings[4];
-    document.getElementById("freeLook").innerText = settings[5];
+    else {
+      sensitivity = {
+        general: 175,
+        redDot: 165,
+        scope2x: 155,
+        scope4x: 145,
+        sniper: 85,
+        freeLook: 170
+      };
+    }
+  }
 
-    document.getElementById("result").style.display = "block";
+
+  /* IPHONE */
+
+  else if (device === "iphone") {
+
+    if (style === "rush") {
+      sensitivity = {
+        general: 195,
+        redDot: 190,
+        scope2x: 180,
+        scope4x: 170,
+        sniper: 95,
+        freeLook: 185
+      };
+    }
+
+    else if (style === "balanced") {
+      sensitivity = {
+        general: 185,
+        redDot: 180,
+        scope2x: 170,
+        scope4x: 160,
+        sniper: 90,
+        freeLook: 175
+      };
+    }
+
+    else {
+      sensitivity = {
+        general: 170,
+        redDot: 160,
+        scope2x: 150,
+        scope4x: 140,
+        sniper: 80,
+        freeLook: 165
+      };
+    }
+  }
+
+
+  document.getElementById("general").textContent = sensitivity.general;
+  document.getElementById("redDot").textContent = sensitivity.redDot;
+  document.getElementById("scope2x").textContent = sensitivity.scope2x;
+  document.getElementById("scope4x").textContent = sensitivity.scope4x;
+  document.getElementById("sniper").textContent = sensitivity.sniper;
+  document.getElementById("freeLook").textContent = sensitivity.freeLook;
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
-function copySettings(){
 
-    const text =
+function copySensitivity() {
+
+  const text =
 `🔥 FF SENSITIVITY
 
-General: ${document.getElementById("general").innerText}
-Red Dot: ${document.getElementById("redDot").innerText}
-2X Scope: ${document.getElementById("scope2x").innerText}
-4X Scope: ${document.getElementById("scope4x").innerText}
-Sniper Scope: ${document.getElementById("sniper").innerText}
-Free Look: ${document.getElementById("freeLook").innerText}`;
+General: ${document.getElementById("general").textContent}
+Red Dot: ${document.getElementById("redDot").textContent}
+2X Scope: ${document.getElementById("scope2x").textContent}
+4X Scope: ${document.getElementById("scope4x").textContent}
+Sniper Scope: ${document.getElementById("sniper").textContent}
+Free Look: ${document.getElementById("freeLook").textContent}`;
 
-    navigator.clipboard.writeText(text);
-
-    alert("Sensitivity copied! ✅");
+  navigator.clipboard.writeText(text)
+    .then(() => {
+      alert("Sensitivity copied successfully! 🔥");
+    })
+    .catch(() => {
+      alert("Copy failed. Please copy manually.");
+    });
 }
 
 </script>
