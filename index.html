@@ -15,45 +15,49 @@
 
 body{
   min-height:100vh;
-  background:radial-gradient(circle at top,#242b3d,#080b12 65%);
+  background:radial-gradient(circle at top,#252d42,#070a10 70%);
   color:white;
   padding:18px;
 }
 
 .container{
-  max-width:650px;
+  max-width:680px;
   margin:auto;
 }
 
 .header{
   text-align:center;
-  margin:15px 0 22px;
+  margin:12px 0 22px;
 }
 
 .header h1{
-  font-size:30px;
+  font-size:29px;
   color:#ff8a00;
-  text-shadow:0 0 15px #ff8a00;
+  text-shadow:0 0 18px #ff8a00;
 }
 
 .header p{
-  color:#aaa;
+  color:#999;
   margin-top:7px;
-  font-size:14px;
+  font-size:13px;
 }
 
 .card{
-  background:rgba(20,25,37,.97);
-  border:1px solid #30384b;
-  border-radius:18px;
+  background:rgba(18,23,35,.97);
+  border:1px solid #30394d;
+  border-radius:20px;
   padding:20px;
-  box-shadow:0 10px 35px rgba(0,0,0,.4);
+  box-shadow:0 12px 40px rgba(0,0,0,.45);
 }
 
 .grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:14px;
+}
+
+.full{
+  grid-column:1/-1;
 }
 
 label{
@@ -63,23 +67,20 @@ label{
   margin-bottom:7px;
 }
 
-select{
+select,input{
   width:100%;
-  padding:13px 12px;
-  border-radius:10px;
+  padding:13px;
+  border-radius:11px;
   border:1px solid #3b455b;
-  background:#111624;
+  background:#101521;
   color:white;
   outline:none;
   font-size:14px;
 }
 
-select:focus{
+select:focus,
+input:focus{
   border-color:#ff8a00;
-}
-
-.full{
-  grid-column:1/-1;
 }
 
 .generate{
@@ -91,20 +92,35 @@ select:focus{
   color:white;
   font-size:16px;
   font-weight:bold;
-  background:linear-gradient(135deg,#ff8a00,#ff4d00);
-  box-shadow:0 5px 18px rgba(255,100,0,.3);
+  background:linear-gradient(135deg,#ff9500,#ff4b00);
   cursor:pointer;
+  box-shadow:0 5px 20px rgba(255,100,0,.3);
 }
 
 .result{
   display:none;
-  margin-top:20px;
+  margin-top:22px;
 }
 
 .result h2{
-  color:#ff8a00;
+  color:#ff9200;
   text-align:center;
   margin-bottom:15px;
+}
+
+.device-info{
+  background:#0e1420;
+  border:1px solid #30394d;
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+  color:#aaa;
+  font-size:12px;
+  margin-bottom:14px;
+}
+
+.device-info b{
+  color:white;
 }
 
 .sens-grid{
@@ -114,43 +130,50 @@ select:focus{
 }
 
 .sens{
-  background:#111624;
-  border:1px solid #30384b;
-  padding:15px;
+  background:#101521;
+  border:1px solid #30394d;
   border-radius:12px;
+  padding:15px;
   text-align:center;
 }
 
 .sens span{
   display:block;
-  color:#aaa;
+  color:#999;
   font-size:12px;
-  margin-bottom:5px;
+  margin-bottom:6px;
 }
 
 .sens strong{
   color:#ff9d26;
-  font-size:23px;
+  font-size:24px;
 }
 
 .copy{
   width:100%;
   margin-top:15px;
   padding:13px;
+  border-radius:10px;
   border:1px solid #ff8a00;
   background:transparent;
   color:#ff8a00;
-  border-radius:10px;
   font-weight:bold;
   cursor:pointer;
 }
 
 .note{
   text-align:center;
-  color:#888;
+  color:#777;
   font-size:11px;
-  margin-top:15px;
   line-height:1.5;
+  margin-top:14px;
+}
+
+.footer{
+  text-align:center;
+  color:#555;
+  font-size:11px;
+  margin-top:18px;
 }
 
 @media(max-width:520px){
@@ -160,10 +183,6 @@ select:focus{
 
   .full{
     grid-column:auto;
-  }
-
-  .sens-grid{
-    grid-template-columns:1fr 1fr;
   }
 
   .header h1{
@@ -179,7 +198,7 @@ select:focus{
 
   <div class="header">
     <h1>🔥 FF SENSITIVITY FINDER</h1>
-    <p>Get recommended sensitivity for your device</p>
+    <p>Find recommended sensitivity for your phone</p>
   </div>
 
   <div class="card">
@@ -187,7 +206,8 @@ select:focus{
     <div class="grid">
 
       <div>
-        <label>📱 Select Brand</label>
+        <label>📱 Brand</label>
+
         <select id="brand" onchange="loadModels()">
           <option value="">Select Brand</option>
           <option value="Samsung">Samsung</option>
@@ -206,14 +226,23 @@ select:focus{
       </div>
 
       <div>
-        <label>📲 Select Model</label>
-        <select id="model">
+        <label>🔎 Search / Select Model</label>
+
+        <input
+          id="modelSearch"
+          type="text"
+          placeholder="Type phone model..."
+          oninput="searchModels()"
+        >
+
+        <select id="model" style="margin-top:8px;">
           <option value="">First select brand</option>
         </select>
       </div>
 
       <div>
         <label>💾 RAM</label>
+
         <select id="ram">
           <option value="4">4 GB</option>
           <option value="6" selected>6 GB</option>
@@ -224,6 +253,7 @@ select:focus{
 
       <div>
         <label>⚡ Refresh Rate</label>
+
         <select id="refresh">
           <option value="60">60 Hz</option>
           <option value="90" selected>90 Hz</option>
@@ -234,6 +264,7 @@ select:focus{
 
       <div class="full">
         <label>🎮 Play Style</label>
+
         <select id="style">
           <option value="rush">Rush / One Tap</option>
           <option value="balanced" selected>Balanced</option>
@@ -251,6 +282,14 @@ select:focus{
     <div class="result" id="result">
 
       <h2>🎯 Recommended Sensitivity</h2>
+
+      <div class="device-info">
+        📱 <b id="showDevice"></b>
+        &nbsp; | &nbsp;
+        💾 <b id="showRam"></b>
+        &nbsp; | &nbsp;
+        ⚡ <b id="showHz"></b>
+      </div>
 
       <div class="sens-grid">
 
@@ -291,92 +330,141 @@ select:focus{
       </button>
 
       <p class="note">
-        These are recommended starting settings. Actual performance can vary
-        depending on your device, touch response and personal control.
+        These are recommended starting settings. Your ideal settings may
+        vary depending on touch response, controls and personal preference.
       </p>
 
     </div>
 
   </div>
+
+  <div class="footer">
+    FF Sensitivity Finder • Recommended Settings
+  </div>
+
 </div>
+
 
 <script>
 
 const models = {
 
-  Samsung:[
-    "Galaxy A15","Galaxy A25","Galaxy A35",
-    "Galaxy A55","Galaxy S23","Galaxy S24"
-  ],
+Samsung:[
+"Galaxy A05","Galaxy A05s","Galaxy A15","Galaxy A25",
+"Galaxy A35","Galaxy A55","Galaxy S22","Galaxy S23",
+"Galaxy S24","Galaxy S25"
+],
 
-  Redmi:[
-    "Redmi 12","Redmi 13","Redmi Note 12",
-    "Redmi Note 13","Redmi Note 14"
-  ],
+Redmi:[
+"Redmi 12","Redmi 13","Redmi 14C",
+"Redmi Note 12","Redmi Note 13","Redmi Note 14",
+"Redmi Note 13 Pro","Redmi Note 14 Pro"
+],
 
-  Realme:[
-    "Realme C55","Realme C65","Realme Narzo 60",
-    "Realme Narzo 70","Realme 12"
-  ],
+Realme:[
+"Realme C55","Realme C65","Realme C75",
+"Realme Narzo 60","Realme Narzo 70",
+"Realme 11","Realme 12","Realme 13"
+],
 
-  Vivo:[
-    "Vivo Y17","Vivo Y28","Vivo Y200",
-    "Vivo V29","Vivo V30"
-  ],
+Vivo:[
+"Vivo Y17","Vivo Y18","Vivo Y28",
+"Vivo Y200","Vivo V29","Vivo V30",
+"Vivo V40"
+],
 
-  OPPO:[
-    "OPPO A59","OPPO A78","OPPO A79",
-    "OPPO Reno 11","OPPO Reno 12"
-  ],
+OPPO:[
+"OPPO A38","OPPO A59","OPPO A78",
+"OPPO A79","OPPO Reno 11","OPPO Reno 12"
+],
 
-  OnePlus:[
-    "OnePlus Nord CE 3","OnePlus Nord CE 4",
-    "OnePlus Nord 3","OnePlus 11","OnePlus 12"
-  ],
+OnePlus:[
+"OnePlus Nord CE 3","OnePlus Nord CE 3 Lite",
+"OnePlus Nord CE 4","OnePlus Nord 3",
+"OnePlus 11","OnePlus 12","OnePlus 13"
+],
 
-  Motorola:[
-    "Moto G54","Moto G64","Moto G85",
-    "Motorola Edge 40","Motorola Edge 50 Fusion"
-  ],
+Motorola:[
+"Moto G54","Moto G64","Moto G85",
+"Motorola Edge 40","Motorola Edge 50 Fusion",
+"Motorola Edge 50 Pro"
+],
 
-  iQOO:[
-    "iQOO Z9","iQOO Z10","iQOO Neo 9","iQOO 12"
-  ],
+iQOO:[
+"iQOO Z9","iQOO Z10","iQOO Neo 9",
+"iQOO Neo 10","iQOO 12","iQOO 13"
+],
 
-  POCO:[
-    "POCO M6","POCO X6","POCO X6 Pro","POCO X7"
-  ],
+POCO:[
+"POCO M6","POCO M6 Pro","POCO X6",
+"POCO X6 Pro","POCO X7","POCO F6"
+],
 
-  Infinix:[
-    "Infinix Hot 40","Infinix Hot 50",
-    "Infinix Note 40","Infinix GT 20 Pro"
-  ],
+Infinix:[
+"Infinix Hot 40","Infinix Hot 50",
+"Infinix Note 40","Infinix Note 50",
+"Infinix GT 20 Pro","Infinix GT 30 Pro"
+],
 
-  Tecno:[
-    "Tecno Spark 20","Tecno Spark 30",
-    "Tecno Pova 6","Tecno Pova 7"
-  ],
+Tecno:[
+"Tecno Spark 20","Tecno Spark 30",
+"Tecno Spark 40","Tecno Pova 6",
+"Tecno Pova 7","Tecno Camon 30"
+],
 
-  iPhone:[
-    "iPhone 11","iPhone 12","iPhone 13",
-    "iPhone 14","iPhone 15","iPhone 16"
-  ]
+iPhone:[
+"iPhone 11","iPhone 12","iPhone 13",
+"iPhone 14","iPhone 15","iPhone 16",
+"iPhone 17"
+]
+
 };
+
+
+let currentModels = [];
 
 
 function loadModels(){
 
   const brand = document.getElementById("brand").value;
   const model = document.getElementById("model");
+  const search = document.getElementById("modelSearch");
 
   model.innerHTML = "";
+  search.value = "";
 
   if(!brand){
-    model.innerHTML = "<option value=''>First select brand</option>";
+
+    model.innerHTML =
+      "<option value=''>First select brand</option>";
+
+    currentModels = [];
+
     return;
   }
 
-  models[brand].forEach(function(phone){
+  currentModels = models[brand];
+
+  displayModels(currentModels);
+
+}
+
+
+function displayModels(list){
+
+  const model = document.getElementById("model");
+
+  model.innerHTML = "";
+
+  if(list.length === 0){
+
+    model.innerHTML =
+      "<option value=''>No model found</option>";
+
+    return;
+  }
+
+  list.forEach(function(phone){
 
     const option = document.createElement("option");
 
@@ -390,84 +478,170 @@ function loadModels(){
 }
 
 
+function searchModels(){
+
+  const searchText =
+    document.getElementById("modelSearch")
+    .value
+    .toLowerCase();
+
+  const filtered = currentModels.filter(function(phone){
+
+    return phone.toLowerCase().includes(searchText);
+
+  });
+
+  displayModels(filtered);
+
+}
+
+
 function generateSensitivity(){
 
-  const brand = document.getElementById("brand").value;
-  const model = document.getElementById("model").value;
-  const ram = Number(document.getElementById("ram").value);
-  const refresh = Number(document.getElementById("refresh").value);
-  const style = document.getElementById("style").value;
+  const brand =
+    document.getElementById("brand").value;
+
+  const model =
+    document.getElementById("model").value;
+
+  const ram =
+    Number(document.getElementById("ram").value);
+
+  const refresh =
+    Number(document.getElementById("refresh").value);
+
+  const style =
+    document.getElementById("style").value;
+
 
   if(!brand || !model){
 
-    alert("Please select your brand and model first!");
-    return;
+    alert("Please select your phone first! 📱");
 
+    return;
   }
 
-  /*
-    Base sensitivity
-    These are website recommendations,
-    not official Free Fire values.
-  */
 
   let base = 145;
 
-  // RAM adjustment
-  if(ram >= 12) base += 5;
-  else if(ram >= 8) base += 3;
-  else if(ram <= 4) base -= 5;
 
-  // Refresh rate adjustment
-  if(refresh >= 144) base += 7;
-  else if(refresh >= 120) base += 5;
-  else if(refresh >= 90) base += 2;
-  else base -= 3;
+  // RAM
+  if(ram >= 12){
+    base += 5;
+  }
+  else if(ram >= 8){
+    base += 3;
+  }
+  else if(ram <= 4){
+    base -= 5;
+  }
 
-  // iPhone touch optimization
-  if(brand === "iPhone") base += 4;
 
-  // Play style
-  if(style === "rush") base += 8;
-  if(style === "headshot") base += 6;
-  if(style === "sniper") base -= 10;
+  // Refresh rate
+  if(refresh >= 144){
+    base += 7;
+  }
+  else if(refresh >= 120){
+    base += 5;
+  }
+  else if(refresh >= 90){
+    base += 2;
+  }
+  else{
+    base -= 3;
+  }
 
-  // Keep values in sensible range
-  base = Math.max(100, Math.min(200, base));
+
+  // iPhone
+  if(brand === "iPhone"){
+    base += 4;
+  }
+
+
+  // Style
+  if(style === "rush"){
+    base += 8;
+  }
+
+  if(style === "headshot"){
+    base += 6;
+  }
+
+  if(style === "sniper"){
+    base -= 10;
+  }
+
+
+  base =
+    Math.max(100,Math.min(200,base));
+
 
   let general = base;
   let redDot = base - 5;
   let twoX = base - 15;
   let fourX = base - 28;
   let sniper = base - 45;
-  let freeLook = Math.min(200, base + 20);
+  let freeLook = Math.min(200,base + 20);
 
-  // Sniper style
+
+  if(style === "rush"){
+
+    general =
+      Math.min(200,base + 3);
+
+    redDot =
+      Math.min(200,base);
+
+  }
+
+
   if(style === "sniper"){
+
     redDot = base - 8;
     twoX = base - 12;
     fourX = base - 20;
     sniper = base - 30;
+
   }
 
-  // Rush / One Tap
-  if(style === "rush"){
-    general = Math.min(200, base + 3);
-    redDot = Math.min(200, base);
-  }
 
-  document.getElementById("general").textContent = general;
-  document.getElementById("redDot").textContent = redDot;
-  document.getElementById("twoX").textContent = twoX;
-  document.getElementById("fourX").textContent = fourX;
-  document.getElementById("sniper").textContent = sniper;
-  document.getElementById("freeLook").textContent = freeLook;
+  document.getElementById("general")
+    .textContent = general;
 
-  document.getElementById("result").style.display = "block";
+  document.getElementById("redDot")
+    .textContent = redDot;
 
-  document.getElementById("result").scrollIntoView({
-    behavior:"smooth"
-  });
+  document.getElementById("twoX")
+    .textContent = twoX;
+
+  document.getElementById("fourX")
+    .textContent = fourX;
+
+  document.getElementById("sniper")
+    .textContent = sniper;
+
+  document.getElementById("freeLook")
+    .textContent = freeLook;
+
+
+  document.getElementById("showDevice")
+    .textContent = model;
+
+  document.getElementById("showRam")
+    .textContent = ram + " GB";
+
+  document.getElementById("showHz")
+    .textContent = refresh + " Hz";
+
+
+  document.getElementById("result")
+    .style.display = "block";
+
+
+  document.getElementById("result")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
 
 }
 
@@ -475,18 +649,31 @@ function generateSensitivity(){
 function copySensitivity(){
 
   const text =
-`🔥 FF SENSITIVITY
+`🔥 FF SENSITIVITY FINDER
 
-General: ${document.getElementById("general").textContent}
-Red Dot: ${document.getElementById("redDot").textContent}
-2X Scope: ${document.getElementById("twoX").textContent}
-4X Scope: ${document.getElementById("fourX").textContent}
-Sniper: ${document.getElementById("sniper").textContent}
-Free Look: ${document.getElementById("freeLook").textContent}`;
+📱 Device: ${document.getElementById("showDevice").textContent}
+💾 RAM: ${document.getElementById("showRam").textContent}
+⚡ Refresh Rate: ${document.getElementById("showHz").textContent}
 
-  navigator.clipboard.writeText(text);
+🎯 General: ${document.getElementById("general").textContent}
+🔴 Red Dot: ${document.getElementById("redDot").textContent}
+🔭 2X Scope: ${document.getElementById("twoX").textContent}
+🔭 4X Scope: ${document.getElementById("fourX").textContent}
+🎯 Sniper: ${document.getElementById("sniper").textContent}
+👀 Free Look: ${document.getElementById("freeLook").textContent}`;
 
-  alert("Sensitivity copied! ✅");
+
+  navigator.clipboard.writeText(text)
+    .then(function(){
+
+      alert("Sensitivity copied! ✅");
+
+    })
+    .catch(function(){
+
+      alert("Copy failed. Please copy manually.");
+
+    });
 
 }
 
