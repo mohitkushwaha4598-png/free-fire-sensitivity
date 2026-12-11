@@ -119,45 +119,6 @@ input:focus{
 }
 
 
-/* POPULAR DEVICES */
-
-.popular-title{
-  margin-top:20px;
-  margin-bottom:10px;
-  color:#ff9800;
-  font-size:15px;
-  font-weight:bold;
-  text-align:center;
-}
-
-.popular-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-
-.popular-btn{
-  padding:11px 8px;
-  border-radius:10px;
-  border:1px solid #34394b;
-  background:#10131e;
-  color:#ddd;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.popular-btn:hover{
-  border-color:#ff9800;
-  color:#ff9800;
-}
-
-.popular-btn:active{
-  transform:scale(.97);
-}
-
-
 /* GENERATE */
 
 .generate{
@@ -358,10 +319,6 @@ input:focus{
     height:95px;
   }
 
-  .popular-grid{
-    grid-template-columns:1fr 1fr;
-  }
-
 }
 
 </style>
@@ -514,57 +471,6 @@ Sniper
 </div>
 
 
-<!-- POPULAR DEVICES -->
-
-<div class="popular-title">
-🔥 POPULAR DEVICES
-</div>
-
-<div class="popular-grid">
-
-<button class="popular-btn" onclick="selectPopular('Samsung','Galaxy A15')">
-📱 Galaxy A15
-</button>
-
-<button class="popular-btn" onclick="selectPopular('Samsung','Galaxy S24')">
-📱 Galaxy S24
-</button>
-
-<button class="popular-btn" onclick="selectPopular('Redmi','Redmi Note 13')">
-📱 Redmi Note 13
-</button>
-
-<button class="popular-btn" onclick="selectPopular('Realme','Realme C63')">
-📱 Realme C63
-</button>
-
-<button class="popular-btn" onclick="selectPopular('Vivo','Vivo Y200')">
-📱 Vivo Y200
-</button>
-
-<button class="popular-btn" onclick="selectPopular('OPPO','OPPO A79')">
-📱 OPPO A79
-</button>
-
-<button class="popular-btn" onclick="selectPopular('OnePlus','OnePlus 12')">
-📱 OnePlus 12
-</button>
-
-<button class="popular-btn" onclick="selectPopular('Motorola','Motorola Edge 50 Fusion')">
-📱 Edge 50 Fusion
-</button>
-
-<button class="popular-btn" onclick="selectPopular('POCO','POCO X6 Pro')">
-📱 POCO X6 Pro
-</button>
-
-<button class="popular-btn" onclick="selectPopular('iPhone','iPhone 15')">
-🍎 iPhone 15
-</button>
-
-</div>
-
-
 <!-- GENERATE -->
 
 <button
@@ -610,38 +516,68 @@ onclick="generateSensitivity()"
 
 
 <div class="sens">
+
 <span>General</span>
-<strong id="general">--</strong>
+
+<strong id="general">
+--
+</strong>
+
 </div>
 
 
 <div class="sens">
+
 <span>Red Dot</span>
-<strong id="redDot">--</strong>
+
+<strong id="redDot">
+--
+</strong>
+
 </div>
 
 
 <div class="sens">
+
 <span>2X Scope</span>
-<strong id="twoX">--</strong>
+
+<strong id="twoX">
+--
+</strong>
+
 </div>
 
 
 <div class="sens">
+
 <span>4X Scope</span>
-<strong id="fourX">--</strong>
+
+<strong id="fourX">
+--
+</strong>
+
 </div>
 
 
 <div class="sens">
+
 <span>Sniper</span>
-<strong id="sniper">--</strong>
+
+<strong id="sniper">
+--
+</strong>
+
 </div>
 
 
 <div class="sens">
+
 <span>Free Look</span>
-<strong id="freeLook">--</strong>
+
+<strong id="freeLook">
+--
+</strong>
+
 </div>
 
 
@@ -651,19 +587,34 @@ onclick="generateSensitivity()"
 <!-- SHARE -->
 
 <div class="share-title">
+
 📤 Share Your Sensitivity
+
 </div>
 
 
 <div class="share-buttons">
 
-<button class="share" onclick="shareResult()">
+
+<button
+class="share"
+onclick="shareResult()"
+>
+
 📤 Share
+
 </button>
 
-<button class="share" onclick="whatsappShare()">
+
+<button
+class="share"
+onclick="whatsappShare()"
+>
+
 💬 WhatsApp
+
 </button>
+
 
 </div>
 
@@ -730,6 +681,7 @@ const models = {
 
 
 Samsung:[
+
 "Galaxy A05",
 "Galaxy A05s",
 "Galaxy A15",
@@ -740,10 +692,12 @@ Samsung:[
 "Galaxy S23",
 "Galaxy S24",
 "Galaxy S25"
+
 ],
 
 
 Redmi:[
+
 "Redmi 12",
 "Redmi 13",
 "Redmi 14C",
@@ -752,10 +706,14 @@ Redmi:[
 "Redmi Note 14",
 "Redmi Note 13 Pro",
 "Redmi Note 14 Pro"
+
 ],
 
 
+/* REALME C63 ADDED */
+
 Realme:[
+
 "Realme C55",
 "Realme C63",
 "Realme C65",
@@ -765,10 +723,12 @@ Realme:[
 "Realme 11",
 "Realme 12",
 "Realme 13"
+
 ],
 
 
 Vivo:[
+
 "Vivo Y17",
 "Vivo Y18",
 "Vivo Y28",
@@ -776,20 +736,24 @@ Vivo:[
 "Vivo V29",
 "Vivo V30",
 "Vivo V40"
+
 ],
 
 
 OPPO:[
+
 "OPPO A38",
 "OPPO A59",
 "OPPO A78",
 "OPPO A79",
 "OPPO Reno 11",
 "OPPO Reno 12"
+
 ],
 
 
 OnePlus:[
+
 "OnePlus Nord CE 3",
 "OnePlus Nord CE 3 Lite",
 "OnePlus Nord CE 4",
@@ -797,60 +761,72 @@ OnePlus:[
 "OnePlus 11",
 "OnePlus 12",
 "OnePlus 13"
+
 ],
 
 
 Motorola:[
+
 "Moto G54",
 "Moto G64",
 "Moto G85",
 "Motorola Edge 40",
 "Motorola Edge 50 Fusion",
 "Motorola Edge 50 Pro"
+
 ],
 
 
 iQOO:[
+
 "iQOO Z9",
 "iQOO Z10",
 "iQOO Neo 9",
 "iQOO Neo 10",
 "iQOO 12",
 "iQOO 13"
+
 ],
 
 
 POCO:[
+
 "POCO M6",
 "POCO M6 Pro",
 "POCO X6",
 "POCO X6 Pro",
 "POCO X7",
 "POCO F6"
+
 ],
 
 
 Infinix:[
+
 "Infinix Hot 40",
 "Infinix Hot 50",
 "Infinix Note 40",
 "Infinix Note 50",
 "Infinix GT 20 Pro",
 "Infinix GT 30 Pro"
+
 ],
 
 
 Tecno:[
+
 "Tecno Spark 20",
 "Tecno Spark 30",
 "Tecno Spark 40",
 "Tecno Pova 6",
 "Tecno Pova 7",
 "Tecno Camon 30"
+
 ],
 
 
 iPhone:[
+
 "iPhone 11",
 "iPhone 12",
 "iPhone 13",
@@ -858,6 +834,7 @@ iPhone:[
 "iPhone 15",
 "iPhone 16",
 "iPhone 17"
+
 ]
 
 };
@@ -898,34 +875,6 @@ return;
 currentModels=models[brand];
 
 displayModels(currentModels);
-
-}
-
-
-/* =========================
-   SELECT POPULAR DEVICE
-========================= */
-
-function selectPopular(brand,phone){
-
-document.getElementById("brand").value=brand;
-
-currentModels=models[brand];
-
-displayModels(currentModels);
-
-const model=
-document.getElementById("model");
-
-model.value=phone;
-
-document.getElementById("modelSearch").value="";
-
-document.getElementById("model")
-.scrollIntoView({
-behavior:"smooth",
-block:"center"
-});
 
 }
 
@@ -1353,6 +1302,7 @@ window.open(
 
 /* =========================
    DOWNLOAD PNG
+   MOBILE FRIENDLY
 ========================= */
 
 function downloadSensitivity(){
@@ -1376,6 +1326,7 @@ return;
 const button=
 document.getElementById("downloadBtn");
 
+
 button.disabled=true;
 
 button.textContent=
@@ -1385,8 +1336,11 @@ button.textContent=
 const canvas=
 document.createElement("canvas");
 
+
 canvas.width=1080;
+
 canvas.height=1350;
+
 
 const ctx=
 canvas.getContext("2d");
@@ -1396,8 +1350,12 @@ canvas.getContext("2d");
 
 const gradient=
 ctx.createLinearGradient(
-0,0,1080,1350
+0,
+0,
+1080,
+1350
 );
+
 
 gradient.addColorStop(
 0,
@@ -1414,10 +1372,15 @@ gradient.addColorStop(
 "#080910"
 );
 
+
 ctx.fillStyle=gradient;
 
+
 ctx.fillRect(
-0,0,1080,1350
+0,
+0,
+1080,
+1350
 );
 
 
@@ -1425,10 +1388,12 @@ ctx.fillRect(
 
 ctx.textAlign="center";
 
+
 ctx.fillStyle="#ff9800";
 
 ctx.font=
 "bold 70px Arial";
+
 
 ctx.fillText(
 "MG STAR",
@@ -1436,10 +1401,12 @@ ctx.fillText(
 120
 );
 
+
 ctx.fillStyle="#aaaaaa";
 
 ctx.font=
 "32px Arial";
+
 
 ctx.fillText(
 "FF SENSITIVITY FINDER",
@@ -1455,16 +1422,19 @@ ctx.fillStyle="#ffffff";
 ctx.font=
 "bold 42px Arial";
 
+
 ctx.fillText(
 device,
 540,
 250
 );
 
+
 ctx.fillStyle="#aaaaaa";
 
 ctx.font=
 "28px Arial";
+
 
 ctx.fillText(
 
@@ -1486,6 +1456,7 @@ document.getElementById("showHz")
 
 ctx.fillStyle="#12141f";
 
+
 roundRect(
 ctx,
 90,
@@ -1494,6 +1465,7 @@ ctx,
 750,
 35
 );
+
 
 ctx.fill();
 
@@ -1504,6 +1476,7 @@ ctx.fillStyle="#ff9800";
 
 ctx.font=
 "bold 40px Arial";
+
 
 ctx.fillText(
 "YOUR SENSITIVITY",
@@ -1567,6 +1540,7 @@ index%2;
 const row=
 Math.floor(index/2);
 
+
 const x=
 125+(col*440);
 
@@ -1578,6 +1552,7 @@ startY+(row*180);
 
 ctx.fillStyle="#0d111b";
 
+
 roundRect(
 ctx,
 x,
@@ -1586,6 +1561,7 @@ y,
 135,
 22
 );
+
 
 ctx.fill();
 
@@ -1596,6 +1572,7 @@ ctx.strokeStyle="#303548";
 
 ctx.lineWidth=3;
 
+
 roundRect(
 ctx,
 x,
@@ -1604,6 +1581,7 @@ y,
 135,
 22
 );
+
 
 ctx.stroke();
 
@@ -1614,6 +1592,7 @@ ctx.fillStyle="#999999";
 
 ctx.font=
 "26px Arial";
+
 
 ctx.fillText(
 item[0],
@@ -1628,6 +1607,7 @@ ctx.fillStyle="#ff9d26";
 
 ctx.font=
 "bold 46px Arial";
+
 
 ctx.fillText(
 item[1],
@@ -1645,16 +1625,19 @@ ctx.fillStyle="#ff9800";
 ctx.font=
 "bold 30px Arial";
 
+
 ctx.fillText(
 "Find your sensitivity with MG STAR!",
 540,
 1190
 );
 
+
 ctx.fillStyle="#777777";
 
 ctx.font=
 "22px Arial";
+
 
 ctx.fillText(
 "Recommended starting settings",
@@ -1663,7 +1646,9 @@ ctx.fillText(
 );
 
 
-/* PNG */
+/* =========================
+   CANVAS TO PNG BLOB
+========================= */
 
 canvas.toBlob(
 function(blob){
@@ -1683,32 +1668,47 @@ return;
 
 }
 
+
+/* CREATE FILE URL */
+
 const url=
 URL.createObjectURL(blob);
 
+
+/* CREATE DOWNLOAD LINK */
+
 const link=
 document.createElement("a");
+
 
 const safeDevice=
 device
 .replace(/[^a-z0-9]/gi,"-")
 .replace(/-+/g,"-");
 
+
 link.href=url;
+
 
 link.download=
 "MG-STAR-Sensitivity-"+
 safeDevice+
 ".png";
 
+
 link.style.display="none";
 
+
 document.body.appendChild(link);
+
+
+/* MOBILE CHROME DELAY */
 
 setTimeout(
 function(){
 
 link.click();
+
 
 setTimeout(
 function(){
@@ -1717,6 +1717,121 @@ document.body.removeChild(link);
 
 URL.revokeObjectURL(url);
 
+
 button.disabled=false;
 
-button.textConten
+button.textContent=
+"✅ IMAGE DOWNLOADED";
+
+
+setTimeout(
+function(){
+
+button.textContent=
+"📥 DOWNLOAD RESULT";
+
+},
+2000
+);
+
+},
+700
+);
+
+},
+150
+);
+
+},
+"image/png"
+);
+
+}
+
+
+/* =========================
+   ROUNDED RECTANGLE
+========================= */
+
+function roundRect(
+ctx,
+x,
+y,
+width,
+height,
+radius
+){
+
+ctx.beginPath();
+
+
+ctx.moveTo(
+x+radius,
+y
+);
+
+
+ctx.lineTo(
+x+width-radius,
+y
+);
+
+
+ctx.quadraticCurveTo(
+x+width,
+y,
+x+width,
+y+radius
+);
+
+
+ctx.lineTo(
+x+width,
+y+height-radius
+);
+
+
+ctx.quadraticCurveTo(
+x+width,
+y+height,
+x+width-radius,
+y+height
+);
+
+
+ctx.lineTo(
+x+radius,
+y+height
+);
+
+
+ctx.quadraticCurveTo(
+x,
+y+height,
+x,
+y+height-radius
+);
+
+
+ctx.lineTo(
+x,
+y+radius
+);
+
+
+ctx.quadraticCurveTo(
+x,
+y,
+x+radius,
+y
+);
+
+
+ctx.closePath();
+
+}
+
+</script>
+
+</body>
+</html>
