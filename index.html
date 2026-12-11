@@ -4,145 +4,493 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FF Sensitivity Finder</title>
+
 <style>
-*{box-sizing:border-box}
-body{
+*{
+  box-sizing:border-box;
   margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:radial-gradient(circle at top,#202638 0,#0b0e14 55%,#05070b 100%);
-  color:#fff;min-height:100vh;padding:24px 14px 40px
+  padding:0;
+  font-family:Arial,sans-serif;
 }
-.wrap{max-width:560px;margin:auto}
-h1{text-align:center;margin:8px 0 4px;font-size:42px;color:#ff8a00;letter-spacing:.5px}
-.sub{text-align:center;color:#b8bdca;margin:0 0 22px;font-size:16px}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#242b3d,#080b12 65%);
+  color:white;
+  padding:18px;
+}
+
+.container{
+  max-width:650px;
+  margin:auto;
+}
+
+.header{
+  text-align:center;
+  margin:15px 0 22px;
+}
+
+.header h1{
+  font-size:30px;
+  color:#ff8a00;
+  text-shadow:0 0 15px #ff8a00;
+}
+
+.header p{
+  color:#aaa;
+  margin-top:7px;
+  font-size:14px;
+}
+
 .card{
-  background:rgba(22,27,39,.96);border:1px solid #30384a;border-radius:24px;
-  padding:22px;margin-bottom:18px;box-shadow:0 15px 40px rgba(0,0,0,.25)
+  background:rgba(20,25,37,.97);
+  border:1px solid #30384b;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 35px rgba(0,0,0,.4);
 }
-.title{font-size:25px;font-weight:800;margin-bottom:22px}
-label{display:block;color:#c6cad4;font-size:15px;margin:15px 0 8px}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+label{
+  display:block;
+  color:#ddd;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
 select{
-  width:100%;padding:15px 14px;border-radius:14px;border:1px solid #3b4355;
-  background:#1b2130;color:#fff;font-size:16px;outline:none
+  width:100%;
+  padding:13px 12px;
+  border-radius:10px;
+  border:1px solid #3b455b;
+  background:#111624;
+  color:white;
+  outline:none;
+  font-size:14px;
 }
-button{
-  width:100%;border:0;border-radius:15px;padding:16px;font-size:17px;font-weight:800;
-  cursor:pointer
+
+select:focus{
+  border-color:#ff8a00;
 }
-.primary{background:linear-gradient(90deg,#ff7200,#ffad00);color:#fff;margin-top:20px}
-.secondary{background:#202838;color:#fff;border:1px solid #3b465b;margin-top:14px}
-.result-title{font-size:28px;color:#ff9b00;margin:0 0 18px;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{
-  background:#1b2130;border:1px solid #30394b;border-radius:18px;padding:18px;text-align:center
+
+.full{
+  grid-column:1/-1;
 }
-.box span{display:block;color:#aeb4c1;font-size:15px;margin-bottom:8px}
-.box strong{font-size:34px}
-.note{text-align:center;color:#8e96a6;font-size:12px;margin-top:16px;line-height:1.5}
-.badge{
-  display:inline-block;background:#252d3d;color:#ffad00;border-radius:30px;
-  padding:7px 12px;font-size:12px;margin:0 auto 14px
+
+.generate{
+  width:100%;
+  margin-top:18px;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  background:linear-gradient(135deg,#ff8a00,#ff4d00);
+  box-shadow:0 5px 18px rgba(255,100,0,.3);
+  cursor:pointer;
 }
-.status{text-align:center;min-height:20px;color:#7fe0a1;font-size:13px;margin-top:10px}
-@media(max-width:420px){h1{font-size:34px}.grid{gap:9px}.box{padding:14px}.box strong{font-size:29px}}
+
+.result{
+  display:none;
+  margin-top:20px;
+}
+
+.result h2{
+  color:#ff8a00;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.sens-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.sens{
+  background:#111624;
+  border:1px solid #30384b;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.sens span{
+  display:block;
+  color:#aaa;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.sens strong{
+  color:#ff9d26;
+  font-size:23px;
+}
+
+.copy{
+  width:100%;
+  margin-top:15px;
+  padding:13px;
+  border:1px solid #ff8a00;
+  background:transparent;
+  color:#ff8a00;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.note{
+  text-align:center;
+  color:#888;
+  font-size:11px;
+  margin-top:15px;
+  line-height:1.5;
+}
+
+@media(max-width:520px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .full{
+    grid-column:auto;
+  }
+
+  .sens-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .header h1{
+    font-size:25px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-  <h1>🔥 FF SENSITIVITY</h1>
-  <p class="sub">Find your recommended Free Fire sensitivity</p>
 
-  <div class="card">
-    <div class="title">🎮 Find Your Sensitivity</div>
+<div class="container">
 
-    <label>📱 Device Category</label>
-    <select id="device">
-      <option value="low">Low-End Device</option>
-      <option value="mid">Mid-Range Device</option>
-      <option value="high" selected>High-End Device</option>
-      <option value="iphone">iPhone</option>
-    </select>
-
-    <label>🎯 Play Style</label>
-    <select id="style">
-      <option value="rush">Rush / Fast</option>
-      <option value="balanced" selected>Balanced</option>
-      <option value="onetap">One Tap</option>
-      <option value="sniper">Sniper</option>
-    </select>
-
-    <button class="primary" onclick="generate()">GET SENSITIVITY 🔥</button>
-    <div id="status" class="status"></div>
+  <div class="header">
+    <h1>🔥 FF SENSITIVITY FINDER</h1>
+    <p>Get recommended sensitivity for your device</p>
   </div>
 
-  <div class="card" id="results">
-    <div style="text-align:center"><span class="badge">RECOMMENDED SETTINGS</span></div>
-    <div class="result-title">⚡ Your Recommended Sensitivity</div>
+  <div class="card">
+
     <div class="grid">
-      <div class="box"><span>General</span><strong id="general">190</strong></div>
-      <div class="box"><span>Red Dot</span><strong id="red">185</strong></div>
-      <div class="box"><span>2X Scope</span><strong id="x2">175</strong></div>
-      <div class="box"><span>4X Scope</span><strong id="x4">165</strong></div>
-      <div class="box"><span>Sniper Scope</span><strong id="sniper">95</strong></div>
-      <div class="box"><span>Free Look</span><strong id="free">180</strong></div>
+
+      <div>
+        <label>📱 Select Brand</label>
+        <select id="brand" onchange="loadModels()">
+          <option value="">Select Brand</option>
+          <option value="Samsung">Samsung</option>
+          <option value="Redmi">Redmi / Xiaomi</option>
+          <option value="Realme">Realme</option>
+          <option value="Vivo">Vivo</option>
+          <option value="OPPO">OPPO</option>
+          <option value="OnePlus">OnePlus</option>
+          <option value="Motorola">Motorola</option>
+          <option value="iQOO">iQOO</option>
+          <option value="POCO">POCO</option>
+          <option value="Infinix">Infinix</option>
+          <option value="Tecno">Tecno</option>
+          <option value="iPhone">iPhone</option>
+        </select>
+      </div>
+
+      <div>
+        <label>📲 Select Model</label>
+        <select id="model">
+          <option value="">First select brand</option>
+        </select>
+      </div>
+
+      <div>
+        <label>💾 RAM</label>
+        <select id="ram">
+          <option value="4">4 GB</option>
+          <option value="6" selected>6 GB</option>
+          <option value="8">8 GB</option>
+          <option value="12">12 GB+</option>
+        </select>
+      </div>
+
+      <div>
+        <label>⚡ Refresh Rate</label>
+        <select id="refresh">
+          <option value="60">60 Hz</option>
+          <option value="90" selected>90 Hz</option>
+          <option value="120">120 Hz</option>
+          <option value="144">144 Hz+</option>
+        </select>
+      </div>
+
+      <div class="full">
+        <label>🎮 Play Style</label>
+        <select id="style">
+          <option value="rush">Rush / One Tap</option>
+          <option value="balanced" selected>Balanced</option>
+          <option value="headshot">Headshot</option>
+          <option value="sniper">Sniper</option>
+        </select>
+      </div>
+
     </div>
-    <button class="secondary" onclick="copySensitivity()">📋 COPY SENSITIVITY</button>
-    <p class="note">These are recommended starting settings. Adjust slightly according to your device, HUD and personal aim control.</p>
+
+    <button class="generate" onclick="generateSensitivity()">
+      ⚡ GENERATE SENSITIVITY
+    </button>
+
+    <div class="result" id="result">
+
+      <h2>🎯 Recommended Sensitivity</h2>
+
+      <div class="sens-grid">
+
+        <div class="sens">
+          <span>General</span>
+          <strong id="general">--</strong>
+        </div>
+
+        <div class="sens">
+          <span>Red Dot</span>
+          <strong id="redDot">--</strong>
+        </div>
+
+        <div class="sens">
+          <span>2X Scope</span>
+          <strong id="twoX">--</strong>
+        </div>
+
+        <div class="sens">
+          <span>4X Scope</span>
+          <strong id="fourX">--</strong>
+        </div>
+
+        <div class="sens">
+          <span>Sniper</span>
+          <strong id="sniper">--</strong>
+        </div>
+
+        <div class="sens">
+          <span>Free Look</span>
+          <strong id="freeLook">--</strong>
+        </div>
+
+      </div>
+
+      <button class="copy" onclick="copySensitivity()">
+        📋 COPY SENSITIVITY
+      </button>
+
+      <p class="note">
+        These are recommended starting settings. Actual performance can vary
+        depending on your device, touch response and personal control.
+      </p>
+
+    </div>
+
   </div>
 </div>
 
 <script>
-const presets={
-  low:{
-    rush:[190,185,175,160,85,180],
-    balanced:[185,180,170,155,85,175],
-    onetap:[195,190,180,165,90,180],
-    sniper:[175,165,150,140,95,170]
-  },
-  mid:{
-    rush:[195,190,180,170,90,185],
-    balanced:[190,185,175,165,95,180],
-    onetap:[200,195,185,175,100,185],
-    sniper:[180,170,155,145,100,175]
-  },
-  high:{
-    rush:[200,195,185,175,95,190],
-    balanced:[190,185,175,165,95,180],
-    onetap:[200,195,185,175,100,190],
-    sniper:[185,175,160,150,105,180]
-  },
-  iphone:{
-    rush:[195,190,180,170,95,190],
-    balanced:[190,185,175,165,95,185],
-    onetap:[200,195,185,175,100,190],
-    sniper:[185,175,160,150,105,180]
-  }
+
+const models = {
+
+  Samsung:[
+    "Galaxy A15","Galaxy A25","Galaxy A35",
+    "Galaxy A55","Galaxy S23","Galaxy S24"
+  ],
+
+  Redmi:[
+    "Redmi 12","Redmi 13","Redmi Note 12",
+    "Redmi Note 13","Redmi Note 14"
+  ],
+
+  Realme:[
+    "Realme C55","Realme C65","Realme Narzo 60",
+    "Realme Narzo 70","Realme 12"
+  ],
+
+  Vivo:[
+    "Vivo Y17","Vivo Y28","Vivo Y200",
+    "Vivo V29","Vivo V30"
+  ],
+
+  OPPO:[
+    "OPPO A59","OPPO A78","OPPO A79",
+    "OPPO Reno 11","OPPO Reno 12"
+  ],
+
+  OnePlus:[
+    "OnePlus Nord CE 3","OnePlus Nord CE 4",
+    "OnePlus Nord 3","OnePlus 11","OnePlus 12"
+  ],
+
+  Motorola:[
+    "Moto G54","Moto G64","Moto G85",
+    "Motorola Edge 40","Motorola Edge 50 Fusion"
+  ],
+
+  iQOO:[
+    "iQOO Z9","iQOO Z10","iQOO Neo 9","iQOO 12"
+  ],
+
+  POCO:[
+    "POCO M6","POCO X6","POCO X6 Pro","POCO X7"
+  ],
+
+  Infinix:[
+    "Infinix Hot 40","Infinix Hot 50",
+    "Infinix Note 40","Infinix GT 20 Pro"
+  ],
+
+  Tecno:[
+    "Tecno Spark 20","Tecno Spark 30",
+    "Tecno Pova 6","Tecno Pova 7"
+  ],
+
+  iPhone:[
+    "iPhone 11","iPhone 12","iPhone 13",
+    "iPhone 14","iPhone 15","iPhone 16"
+  ]
 };
 
-function generate(){
-  const d=document.getElementById('device').value;
-  const s=document.getElementById('style').value;
-  const v=presets[d][s];
-  ['general','red','x2','x4','sniper','free'].forEach((id,i)=>{
-    document.getElementById(id).textContent=v[i];
+
+function loadModels(){
+
+  const brand = document.getElementById("brand").value;
+  const model = document.getElementById("model");
+
+  model.innerHTML = "";
+
+  if(!brand){
+    model.innerHTML = "<option value=''>First select brand</option>";
+    return;
+  }
+
+  models[brand].forEach(function(phone){
+
+    const option = document.createElement("option");
+
+    option.value = phone;
+    option.textContent = phone;
+
+    model.appendChild(option);
+
   });
-  document.getElementById('status').textContent='✓ Sensitivity updated';
+
 }
 
-function copySensitivity(){
-  const text=`FF Sensitivity
-General: ${general.textContent}
-Red Dot: ${red.textContent}
-2X Scope: ${x2.textContent}
-4X Scope: ${x4.textContent}
-Sniper Scope: ${sniper.textContent}
-Free Look: ${free.textContent}`;
-  navigator.clipboard.writeText(text).then(()=>{
-    document.getElementById('status').textContent='✓ Sensitivity copied to clipboard';
-  }).catch(()=>{
-    document.getElementById('status').textContent='Copy not supported on this browser';
+
+function generateSensitivity(){
+
+  const brand = document.getElementById("brand").value;
+  const model = document.getElementById("model").value;
+  const ram = Number(document.getElementById("ram").value);
+  const refresh = Number(document.getElementById("refresh").value);
+  const style = document.getElementById("style").value;
+
+  if(!brand || !model){
+
+    alert("Please select your brand and model first!");
+    return;
+
+  }
+
+  /*
+    Base sensitivity
+    These are website recommendations,
+    not official Free Fire values.
+  */
+
+  let base = 145;
+
+  // RAM adjustment
+  if(ram >= 12) base += 5;
+  else if(ram >= 8) base += 3;
+  else if(ram <= 4) base -= 5;
+
+  // Refresh rate adjustment
+  if(refresh >= 144) base += 7;
+  else if(refresh >= 120) base += 5;
+  else if(refresh >= 90) base += 2;
+  else base -= 3;
+
+  // iPhone touch optimization
+  if(brand === "iPhone") base += 4;
+
+  // Play style
+  if(style === "rush") base += 8;
+  if(style === "headshot") base += 6;
+  if(style === "sniper") base -= 10;
+
+  // Keep values in sensible range
+  base = Math.max(100, Math.min(200, base));
+
+  let general = base;
+  let redDot = base - 5;
+  let twoX = base - 15;
+  let fourX = base - 28;
+  let sniper = base - 45;
+  let freeLook = Math.min(200, base + 20);
+
+  // Sniper style
+  if(style === "sniper"){
+    redDot = base - 8;
+    twoX = base - 12;
+    fourX = base - 20;
+    sniper = base - 30;
+  }
+
+  // Rush / One Tap
+  if(style === "rush"){
+    general = Math.min(200, base + 3);
+    redDot = Math.min(200, base);
+  }
+
+  document.getElementById("general").textContent = general;
+  document.getElementById("redDot").textContent = redDot;
+  document.getElementById("twoX").textContent = twoX;
+  document.getElementById("fourX").textContent = fourX;
+  document.getElementById("sniper").textContent = sniper;
+  document.getElementById("freeLook").textContent = freeLook;
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth"
   });
+
 }
+
+
+function copySensitivity(){
+
+  const text =
+`🔥 FF SENSITIVITY
+
+General: ${document.getElementById("general").textContent}
+Red Dot: ${document.getElementById("redDot").textContent}
+2X Scope: ${document.getElementById("twoX").textContent}
+4X Scope: ${document.getElementById("fourX").textContent}
+Sniper: ${document.getElementById("sniper").textContent}
+Free Look: ${document.getElementById("freeLook").textContent}`;
+
+  navigator.clipboard.writeText(text);
+
+  alert("Sensitivity copied! ✅");
+
+}
+
 </script>
+
 </body>
 </html>
